@@ -64,8 +64,8 @@ function make_image(width, height) {
  * @param {array} dest - output image
  */
 function crosshair(src, dest) {
-    const center_x = math_floor(WIDTH / 2);
     const center_y = math_floor(HEIGHT / 2);
+    const center_x = math_floor(WIDTH / 2);
 
     for (let y = 0; y < HEIGHT; y = y + 1) {
         const dy = y - center_y;
