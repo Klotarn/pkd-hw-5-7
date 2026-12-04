@@ -146,7 +146,6 @@ function beside(filter1, filter2) {
     return beside_filter;
 }
 
-
 // install_filter(zoom(3));
 install_filter(stack(beside(flip_vertically, color_rotate),
     beside(copy_image, zoom(2))));
