@@ -76,12 +76,15 @@ function crosshair(src, dest) {
             const distance = math_sqrt(dx * dx + dy * dy);
             const band = math_floor(distance / 25);
 
+            const is_red_cross_pixel = x === center_x || y === center_y;
+            const is_blue_circle_pixel = band % 2 === 1;
+
             set_rgba(dest[y][x],
-                x === center_x || y === center_y
+                is_red_cross_pixel
                     ? 255
                     : red_of(src[y][x]),
                 green_of(src[y][x]),
-                band % 2 === 1
+                is_blue_circle_pixel
                     ? 255
                     : blue_of(src[y][x]),
                 alpha_of(src[y][x]));
