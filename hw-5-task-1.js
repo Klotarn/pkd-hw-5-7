@@ -116,8 +116,7 @@ install_filter(crosshair);
 // install_filter(compose(flip_vertically, color_rotate));
 
 // comment the following line to use your video feed:
-use_image_url(
-    "https://upload.wikimedia.org/wikipedia/commons/3/31/William_Shakespeare_1609.jpg");
+use_image_url("https://upload.wikimedia.org/wikipedia/commons/3/31/William_Shakespeare_1609.jpg");
 
 // do not modify the following:
 set_dimensions(WIDTH, HEIGHT);
