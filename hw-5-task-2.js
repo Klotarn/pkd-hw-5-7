@@ -18,7 +18,7 @@ function color_rotate(src, dest) {
                 blue_of(src[y][x]),
                 red_of(src[y][x]),
                 green_of(src[y][x]),
-                255);
+                alpha_of(src[y][x]));
         }
     }
 }
