@@ -15,10 +15,10 @@ function color_rotate(src, dest) {
     for (let y = 0; y < HEIGHT; y = y + 1) {
         for (let x = 0; x < WIDTH; x = x + 1) {
             set_rgba(dest[y][x],
-                     blue_of(src[y][x]),
-                     red_of(src[y][x]),
-                     green_of(src[y][x]),
-                     255);
+                blue_of(src[y][x]),
+                red_of(src[y][x]),
+                green_of(src[y][x]),
+                255);
         }
     }
 }
@@ -31,13 +31,7 @@ function color_rotate(src, dest) {
 function flip_vertically(src, dest) {
     for (let y = 0; y < HEIGHT; y = y + 1) {
         for (let x = 0; x < WIDTH; x = x + 1) {
-            const source_y = HEIGHT - 1 - y;
-
-            set_rgba(dest[y][x],
-                     red_of(src[source_y][x]),
-                     green_of(src[source_y][x]),
-                     blue_of(src[source_y][x]),
-                     255);
+            dest[y][x] = src[HEIGHT - (y + 1)][x];
         }
     }
 }
@@ -69,44 +63,31 @@ function make_image(width, height) {
  * @returns {function} Returns a function that applies the filters.
  */
 function stack(filter1, filter2) {
-    // Appliesthe stack funtions with the given filters
+    // Applies the stack funtions with the given filters
     function stack_filter(src, dest) {
-        const half_height = math_floor(HEIGHT / 2);
-
         const top_img = make_image(WIDTH, HEIGHT);
         const bottom_img = make_image(WIDTH, HEIGHT);
 
         filter1(src, top_img);
-
         filter2(src, bottom_img);
 
-        for (let y = 0; y < HEIGHT; y = y + 1) {
-            for (let x = 0; x < WIDTH; x = x + 1) {
-                const top_y = y * 2;
-                const bottom_y = (y - half_height) * 2;
+        for (let y = 0; y < HEIGHT / 2; y = y + 1) {
+            const y1 = y;
+            const y2 = y + HEIGHT / 2;
 
-                if (y < half_height) {
-                    set_rgba(dest[y][x],
-                             red_of(top_img[top_y][x]),
-                             green_of(top_img[top_y][x]),
-                             blue_of(top_img[top_y][x]),
-                             255);
-                } else {
-                    set_rgba(dest[y][x],
-                             red_of(bottom_img[bottom_y][x]),
-                             green_of(bottom_img[bottom_y][x]),
-                             blue_of(bottom_img[bottom_y][x]),
-                             255);
-                }
+            for (let x = 0; x < WIDTH; x = x + 1) {
+                dest[y1][x] = top_img[y * 2][x];
+                dest[y2][x] = bottom_img[y * 2][x];
             }
         }
     }
+
     return stack_filter;
 }
 
 /**
  * Zooms into an image by a given factor.
- * @precondition factor >= 1
+ * @precondition factor > 0
  * @param {number} factor - specifies how much to zoom in
  * @returns {function} Returns a function that takes a source and destination
  *     image and applies the zoom.
@@ -114,26 +95,24 @@ function stack(filter1, filter2) {
 function zoom(factor) {
     // Applies the zoom with the given factor
     function zoom_filter(src, dest) {
-        const center_x = math_floor(WIDTH / 2);
         const center_y = math_floor(HEIGHT / 2);
+        const center_x = math_floor(WIDTH / 2);
 
         for (let y = 0; y < HEIGHT; y = y + 1) {
+            const dy = y - center_y;
+            const offset_y = dy / factor;
+            const source_y = math_floor(center_y + offset_y);
+
             for (let x = 0; x < WIDTH; x = x + 1) {
                 const dx = x - center_x;
                 const offset_x = dx / factor;
                 const source_x = math_floor(center_x + offset_x);
-                const dy = y - center_y;
-                const offset_y = dy / factor;
-                const source_y = math_floor(center_y + offset_y);
 
-                set_rgba(dest[y][x],
-                         red_of(src[source_y][source_x]),
-                         green_of(src[source_y][source_x]),
-                         blue_of(src[source_y][source_x]),
-                         255);
+                dest[y][x] = src[source_y][source_x];
             }
         }
     }
+
     return zoom_filter;
 }
 
@@ -147,48 +126,33 @@ function zoom(factor) {
 function beside(filter1, filter2) {
     // Applies the beside funciton with the given filters
     function beside_filter(src, dest) {
-        const half_width = math_floor(WIDTH / 2);
-
         const left_img = make_image(WIDTH, HEIGHT);
         const right_img = make_image(WIDTH, HEIGHT);
 
         filter1(src, left_img);
-
         filter2(src, right_img);
 
         for (let y = 0; y < HEIGHT; y = y + 1) {
-            for (let x = 0; x < WIDTH; x = x + 1) {
-                const left_x = x * 2;
-                const right_x = (x - half_width) * 2;
+            for (let x = 0; x < WIDTH / 2; x = x + 1) {
+                const x1 = x;
+                const x2 = x + WIDTH / 2;
 
-                if (x < half_width) {
-                    set_rgba(dest[y][x],
-                             red_of(left_img[y][left_x]),
-                             green_of(left_img[y][left_x]),
-                             blue_of(left_img[y][left_x]),
-                             255);
-                } else {
-                    set_rgba(dest[y][x],
-                             red_of(right_img[y][right_x]),
-                             green_of(right_img[y][right_x]),
-                             blue_of(right_img[y][right_x]),
-                             255);
-                }
+                dest[y][x1] = left_img[y][x * 2];
+                dest[y][x2] = right_img[y][x * 2];
             }
         }
     }
+
     return beside_filter;
 }
 
-// install_filter(stack(flip_vertically, zoom(2)));
-// install_filter(beside(flip_vertically, zoom(2)));
- install_filter(zoom(3));
- install_filter(stack(beside(flip_vertically, color_rotate),
-                      beside(copy_image, zoom(2))));
+
+// install_filter(zoom(3));
+install_filter(stack(beside(flip_vertically, color_rotate),
+    beside(copy_image, zoom(2))));
 
 // comment to use your video
-use_image_url(
-    "https://upload.wikimedia.org/wikipedia/commons/3/31/William_Shakespeare_1609.jpg");
+use_image_url("https://upload.wikimedia.org/wikipedia/commons/3/31/William_Shakespeare_1609.jpg");
 
 // do not modify
 set_dimensions(WIDTH, HEIGHT);
