@@ -45,9 +45,9 @@ function palindrome_distance_arr(arr) {
 
     If the first and last letters match, only one recursive
     call is made, reducing the problem size by two:
-    
+
     T(n) = T(n - 2) + 1
-    
+
     This branch performs less work than the non-matching
     branch, which makes two recursive calls.
 
