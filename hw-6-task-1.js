@@ -46,11 +46,11 @@ function drop_last(lst) { // Variant: length(lst)
 
 /*
 ### The recurrence relation for the worst-case running time is as follows:
-
+ T(n) = 2T(n-1) + n if n > 1 and 1 if n <= 1
 ### This is how we derived it:
-
+ Two recursive calls that remove one element, and linear helper functions.
 ### Its order of growth (in simplified form) is:
-
+ O(n2^n)
 ### This is how we solved it:
-
+ Muster theorem, a = 2, b = 1, d = 1, using a > 1 case.
 */
