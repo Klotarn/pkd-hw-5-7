@@ -45,6 +45,7 @@ function drop_last(lst) { // Variant: length(lst)
 }
 
 /*
+    Where n is the length of the list.
 ### The recurrence relation for the worst-case running time is as follows:
     T(n) = 2T(n-1) + n if n > 1 and 1 if n <= 1
 
@@ -67,6 +68,7 @@ function drop_last(lst) { // Variant: length(lst)
     O(n2^n)
 
 ### This is how we solved it:
+    We use the Muster theorem since the problem size decreases using subtraction.
     Muster theorem, a = 2, b = 1, d = 1, using a > 1 case.
 
     O(n^d * a^(n/b))
