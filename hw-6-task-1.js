@@ -1,9 +1,9 @@
 // AI-POLICY:START
-//  L0 - no generative AI has been used to produce this submission
 //  L1 - generative AI has been used as support, but no AI output is included in the submission
-//     Tools/functions used (list): [e.g. ChatGPT, Copilot, Claude, IDE assistant, “Rewrite/Generate”, “Summarise”, etc.]
-//     Purpose (select all that apply): [Understanding/alternative explanations, Debugging/troubleshooting, Structure/outline, Language review/rewording, Other - specify what]
+//     Tools/functions used (list): ChatGPT
+//     Purpose (select all that apply): Understanding
 //     Brief description (2-5 sentences):  What did you use AI for, specifically? How have you yourself reviewed/verified the result?
+//      Oscar used ChatGPT to explain the recurrance relations web page in simpler terms to get a better initial understanding.
 // AI-POLICY:END
 
 // The function to analyse:
