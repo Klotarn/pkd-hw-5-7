@@ -6,8 +6,9 @@
  * Compute the palindrome distance of a word represented as an array of
  * one-character strings.
  * @param {array} arr - An array of letters representing a word.
- * @returns A number between 0 and n-1, where n is the length of arr,
- *      representing the palindrome distance of the word represented by arr.
+ * @returns A number between 0 and n-1, where n is the length of arr, for non
+ *      empty arrays, or 0 for empty arrays, representing the palindrome distance 
+ *      of the word represented by arr.
  *      0 indicates that the word is a palindrome, and n-1 indicates that the
  *      word is as far from being a palindrome as possible.
  */
