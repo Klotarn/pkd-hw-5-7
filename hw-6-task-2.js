@@ -42,6 +42,14 @@ function palindrome_distance_arr(arr) {
     segment contains either zero or one element. These cases
     take constant time.
 
+    If the first and last letters match, only one recursive
+    call is made, reducing the problem size by two:
+    
+    T(n) = T(n - 2) + 1
+    
+    This branch performs less work than the non-matching
+    branch, which makes two recursive calls.
+
     In the worst case, the first and last letters do not match.
     This results in two recursive calls:
 
