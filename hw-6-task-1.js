@@ -46,30 +46,30 @@ function drop_last(lst) { // Variant: length(lst)
 
 /*
 ### The recurrence relation for the worst-case running time is as follows:
- T(n) = 2T(n-1) + n if n > 1 and 1 if n <= 1
+    T(n) = 2T(n-1) + n if n > 1 and 1 if n <= 1
 
 ### This is how we derived it:
- The base cases take constant time.
+    The base cases take constant time.
 
- In the worst case, two recursive calls each reduce the
- list by one element, giving us 2T(n-1).
+    In the worst case, two recursive calls each reduce the
+    list by one element, giving us 2T(n-1).
 
- The helper functions last(lst) and drop_last(lst) take
- linear time. All other non-recursive operations take
- constant time.
+    The helper functions last(lst) and drop_last(lst) take
+    linear time. All other non-recursive operations take
+    constant time.
 
- T(n) = 2T(n-1) + c1*n + c2
+    T(n) = 2T(n-1) + c1*n + c2
 
- Simplifying the polynomial coefficients gives us:
- T(n) = 2T(n-1) + n
+    Simplifying the polynomial coefficients gives us:
+    T(n) = 2T(n-1) + n
 
 ### Its order of growth (in simplified form) is:
- O(n2^n)
+    O(n2^n)
 
 ### This is how we solved it:
- Muster theorem, a = 2, b = 1, d = 1, using a > 1 case.
+    Muster theorem, a = 2, b = 1, d = 1, using a > 1 case.
 
- O(n^d * a^(n/b))
- = O(n^1 * 2^(n/1))
- = O(n2^n)
+    O(n^d * a^(n/b))
+    = O(n^1 * 2^(n/1))
+    = O(n2^n)
 */

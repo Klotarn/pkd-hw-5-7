@@ -25,8 +25,7 @@ function palindrome_distance_arr(arr) {
     T(n) = 1                 if n <= 1
     T(n) = 2T(n - 1) + 1     if n > 1
 
-Where n is the length of the array segment being considered.
-
+    Where n is the length of the array segment being considered.
 
 ### This is how we derived it:
 
@@ -55,11 +54,9 @@ Where n is the length of the array segment being considered.
 
     T(n) = 2T(n - 1) + 1
 
-
 ### Its order of growth (in simplified form) is:
 
     O(2^n)
-
 
 ### This is how we solved it:
 
