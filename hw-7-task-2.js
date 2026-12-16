@@ -3,7 +3,12 @@
 
 /**
  * Add corresponding samples of two infinite streams.
- * Complete the documentation and implementation.
+ * 
+ * @param {stream} xs - the first stream of samples.
+ * @param {stream} ys - the second stream of samples.
+ * 
+ * @returns an infinite stream where each sample is the sum of the two
+ *      corresponding samples in xs and ys.
  */
 function mix_streams(xs, ys) {
     return pair(head(xs) + head(ys),
@@ -12,7 +17,15 @@ function mix_streams(xs, ys) {
 
 /**
  * Construct a normalized chord stream from a finite frequency list.
- * Complete the documentation and implementation.
+ * 
+ * @param {List} freqiencies - a list of frequencies from which to make a chord.
+ * @param {number} sample_rate - the number of samples per second
+ * 
+ * @returns a stream representing a chord made up of the frequencies provided.
+ * 
+ * @preconditions frequencies is either null, empty or has non-negative
+ *      elements.
+ *      sample_rate > 0
  */
 function make_chord(frequencies, sample_rate) {
     if (is_null(frequencies)) {
