@@ -36,11 +36,12 @@ function make_chord(frequencies, sample_rate) {
 
     const frequencies_count = length(sine_streams);
 
-    const mixed_stream = accumulate((xs, ys) => mix_streams(xs, ys), head(sine_streams), tail(sine_streams));
+    // Mix all streams together
+    const mixed_stream = accumulate((xs, ys) =>
+        mix_streams(xs, ys), head(sine_streams), tail(sine_streams));
 
-    const divided = stream_map(el => el/frequencies_count, mixed_stream);
-
-    return divided;
+    // Divide each sample by amount of frequencies to adjust for volume
+    return stream_map(sample => sample / frequencies_count, mixed_stream);
 }
 
 // Uncomment after completing the functions to hear a C-major chord.
