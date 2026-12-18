@@ -144,6 +144,7 @@ function withdraw(course, student) {
 
 // Checks whether a student is present in a list.
 function contains_student(students, student) {
+  //variant: length of students
     if (is_null(students)) {
         return false;
     } else if (head(students) === student) {
