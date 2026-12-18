@@ -1,3 +1,11 @@
+// AI-POLICY:START
+//  L1 - generative AI has been used as support, but no AI output is included in the submission
+//      Tools/functions used (list): Claude
+//      Purpose (select all that apply): Understanding
+//      Brief description (2-5 sentences): 
+//          Jesper used Claude to understand concepts from the lecture.
+// AI-POLICY:END
+
 // Pre-defined: sine_stream(frequency, sample_rate)
 //              play_samples(stream, seconds, sample_rate)
 
