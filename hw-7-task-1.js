@@ -1,3 +1,11 @@
+// AI-POLICY:START
+//  L1 - generative AI has been used as support, but no AI output is included in the submission
+//     Tools/functions used (list): ChatGPT
+//     Purpose (select all that apply): Busy work
+//     Brief description (2-5 sentences):  What did you use AI for, specifically? How have you yourself reviewed/verified the result?
+//      Oscar used ChatGPT to put in numbers instead of the placeholders he'd used during coding for the representation of the students.
+// AI-POLICY:END
+
 // DATA DEFINITIONS
 
 /**
