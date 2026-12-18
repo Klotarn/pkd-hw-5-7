@@ -3,7 +3,8 @@
 //      Tools/functions used (list): Claude
 //      Purpose (select all that apply): Understanding
 //      Brief description (2-5 sentences): 
-//          Jesper used Claude to understand concepts from the lecture.
+//          Jesper used Claude to understand concepts from the lectures.
+//          Specifically () => being a delayed evaluation.
 // AI-POLICY:END
 
 // Pre-defined: sine_stream(frequency, sample_rate)
@@ -19,6 +20,7 @@
  *      corresponding samples in xs and ys.
  */
 function mix_streams(xs, ys) {
+    // Taken from lecture 7B, slide 31
     return pair(head(xs) + head(ys),
         () => mix_streams(stream_tail(xs), stream_tail(ys)));
 }
