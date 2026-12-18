@@ -51,13 +51,3 @@ function make_chord(frequencies, sample_rate) {
     // Divide each sample by amount of frequencies to adjust for volume
     return stream_map(sample => sample / frequencies_count, mixed_stream);
 }
-
-// Uncomment after completing the functions to hear a C-major chord.
-const sample_rate = 8000;
-// To play a simple sine wave
-// play_samples(sine_stream(440, sample_rate), 2, sample_rate);
-// play_samples(sine_stream(400, sample_rate), 2, sample_rate);
-
-const chord = make_chord(list(261.63, 329.63, 392.00), sample_rate);
-const quiet_chord = stream_map(sample => 0.25 * sample, chord);
-play_samples(quiet_chord, 2, sample_rate);
